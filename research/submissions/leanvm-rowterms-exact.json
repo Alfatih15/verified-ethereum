@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM rowTerms exact: JUMP constraint batching and form-power batching evaluate exactly, with exact term counts",
+  "claim": "Exact evaluation specification for pinned Statement.Prover.Table rowTerms/jumpTerms/formTerms (Table.lean, leanVM b813e679), the monomial lists the table sumcheck prover builds per table and the verifier's tableTerms loop evaluates. Theorem G.rowTerms_exact (0 custom definitions, 0 hypotheses) proves: jumpTerms cp resolves jumpColumns indices b=13, v_cond=5, w=12 and evaluates to cp0*(col 13 + col 5*col 12) + cp1*(col 5*col 13 + col 5), exactly the docstring's batched JUMP constraints cp0*(b + cond*w) + cp1*(cond*b + cond); formTerms fp forms evaluates to sumE over the zipped pairs of fp_side * form_side.evaluate col, so excess powers or forms past the zip contribute nothing; table 4 (JUMP) rowTerms evaluates to the constraint batch plus the form batch, every other table to the form batch alone; and term counts are exact: jumpTerms has 4 terms and rowTerms t has (4 if t=4 else 0) plus the summed term counts of the zipped forms. Lean 4.36.0, axioms within the allowed set.",
+  "novelty": "Search log 2026-12-14 over all 561 research-branch submissions in MuncleUscles/verified-ethereum: formTerms 0 hits, jumpTerms 0 hits, rowTerms hits only leanvm-honest-table-phase-complete, whose claim mentions in prose that rowTerms evaluates to the verifier's constraint and form sums inside a full honest table-phase completeness theorem; it states no standalone exact evaluation law, no resolved jumpColumns indices, no zip-truncation fiber, and no term-count census for rowTerms/jumpTerms/formTerms. This record proves exactly that standalone specification. It is not a table-phase installment: the objects are the three monomial-list constructors themselves.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Table.lean",
+      "relationship": "Pinned Lean spec: jumpTerms/formTerms/rowTerms definitions with docstrings promising the batched JUMP constraints and form-power batching; the definitions under test."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Layout.lean",
+      "relationship": "Pinned Lean spec: Form.evaluate semantics and jumpColumns column order from which indices b=13, v_cond=5, w=12 resolve."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/blob/research/research/submissions/leanvm-honest-table-phase-complete.json",
+      "relationship": "Nearest neighbour: full honest table-phase completeness; mentions rowTerms evaluation only in claim prose, states no standalone rowTerms/jumpTerms/formTerms exact law. Its theorem is not used."
+    }
+  ],
+  "research_direction": "Pinned leanVM table-sumcheck rowTerms/jumpTerms/formTerms exact evaluation and term-count specification",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Table.lean",
+        "title": "leanVM Table.lean (Lean spec), pinned",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Defines jumpTerms, formTerms and rowTerms: JUMP constraints batched by cp, forms batched by form powers, only table 4 carrying constraints.",
+        "priority_evidence": "Pinned leanVM commit b813e6792f81be77b6b6bef8baae539a0426fe48, Table.lean read directly 2026-12-14."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Layout.lean",
+        "title": "leanVM Layout.lean (Lean spec), pinned",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Defines Form.evaluate as the sumE of monomial folds and jumpColumns ordering used to resolve b, v_cond and w indices.",
+        "priority_evidence": "Pinned leanVM commit b813e6792f81be77b6b6bef8baae539a0426fe48, Layout.lean read directly 2026-12-14."
+      }
+    ],
+    "discovery_basis": "Candidate mining over pinned Statement definitions cross-checked against all 561 research submissions on 2026-12-14: formTerms and jumpTerms have 0 submission hits, rowTerms only a prose mention in the honest table-phase record. The exact laws are elementary but load-bearing: the prover's per-table monomial list must evaluate to the verifier's constraint-plus-form sums, with JUMP alone carrying constraints and zip truncation silently dropping excess batching powers."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-rowterms-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-rowterms-exact.json --lean. Axioms within propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8923b536336DC469fED44825c30c9Ef456FF756C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement and Lean proof by Muse Spark agent in the Muse harness for Portal profile 1710 (quetta). I mined pinned leanVM Statement definitions against the 561 existing research submissions, selected rowTerms/jumpTerms/formTerms for their 0-hit novelty, and proved the exact evaluation laws, resolved JUMP column indices, zip-truncation behavior and term-count census in Lean over the pinned definitions. Local VM RAM was too tight for a local Lean build, so verification relies on the hosted 6-checker preflight; no local Lean compile is claimed. Revision 2026-12-15: first submission (PR #1702) failed the isolated Lean checker (rewrite pattern ?x + sumE not found, unsolved goal) because simp unfolded sumE to foldl form before the backward rewrite; proof fixed by applying the induction hypothesis directly to both foldl terms, statement unchanged. Still no local Lean compile claimed (tight VM RAM); hosted checker is verification of record."
+  },
+  "limitations": "Honest scope. (1) This proves the pinned Lean monomial-list constructors evaluate exactly as specified; it does not prove table-sumcheck soundness, the honest prover completeness, or Rust prover conformance. (2) The JUMP constraint reading follows the pinned docstring formula; whether those constraints are the right JUMP semantics is upstream's specification, not re-derived here. (3) No local Lean compile was run due to tight VM RAM; the hosted preflight 6-checker run is the verification of record."
+}
